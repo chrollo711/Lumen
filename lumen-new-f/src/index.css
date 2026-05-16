@@ -1,0 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+
+:root { color-scheme: dark; }
+
+html, body, #root { height: 100%; }
+body {
+  @apply bg-bg text-text font-sans antialiased;
+  background-image:
+    radial-gradient(1000px 500px at 80% -10%, rgba(124,92,255,0.10), transparent 60%),
+    radial-gradient(800px 400px at -10% 20%, rgba(124,92,255,0.06), transparent 60%);
+  background-attachment: fixed;
+}
+
+@layer components {
+  .card {
+    @apply bg-panel border border-border rounded-2xl p-5;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-brand text-white hover:bg-brand-soft;
+  }
+  .btn-ghost {
+    @apply btn bg-panel2 text-text border border-border hover:border-brand/60;
+  }
+  .input {
+    @apply w-full bg-panel2 border border-border rounded-xl px-3.5 py-2.5 text-sm text-text placeholder:text-muted focus:outline-none focus:border-brand/70;
+  }
+  .label { @apply text-xs uppercase tracking-wide text-muted mb-1.5 block; }
+  .stat-label { @apply text-xs text-muted uppercase tracking-wide; }
+  .stat-value { @apply text-2xl font-semibold text-text mt-1; }
+}
